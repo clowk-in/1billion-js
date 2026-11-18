@@ -6,7 +6,7 @@ Read this file first. It tells you what this repo is, how to test it, and its ru
 
 The official JavaScript client of [1billion](https://1billion.clowk.in), a transactional e-mail API: the npm
 package `@clowk/1billion`, for Node.js 22 or newer, Next.js (on the server) and Bun. It is TypeScript, ESM
-only, with no runtime dependencies. The API it follows is [openapi.yml](https://1billion.clowk.in/openapi.yml).
+only, with no runtime dependencies. The API it follows is [openapi.yml](https://api.1billion.clowk.in/openapi.yml).
 
 | Path | What |
 |---|---|

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { OneBillion, OneBillionError } from "../src/index.ts"
+import { DEFAULT_URL, OneBillion, OneBillionError } from "../src/index.ts"
 
 type Call = { url: string; init: RequestInit }
 
@@ -90,4 +90,8 @@ test("against a real console", { skip: !process.env.ONEBILLION_URL }, async () =
   const out = await mail.send({ from: process.env.ONEBILLION_FROM, to: ["sdk-node@gmail.com"], subject: "SDK Node", text: "Olá" })
 
   assert.equal((await mail.message(out.messages[0].id)).id, out.messages[0].id)
+})
+
+test("the default URL is the API host", () => {
+  assert.equal(DEFAULT_URL, "https://api.1billion.clowk.in")
 })

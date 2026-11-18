@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- **The default URL is `https://api.1billion.clowk.in`**, the host of the API. The old `https://1billion.clowk.in` still answers for now, and becomes the website later.
+
 ## [0.3.0] - 2026-11-18
 
 ### Added

@@ -14,8 +14,8 @@
 
 <p align="center">
   <a href="https://1billion.clowk.in"><b>Website</b></a> ·
-  <a href="https://1billion.clowk.in"><b>Get an API key</b></a> ·
-  <a href="https://1billion.clowk.in/openapi.yml"><b>API reference</b></a> ·
+  <a href="https://app.1billion.clowk.in"><b>Get an API key</b></a> ·
+  <a href="https://api.1billion.clowk.in/openapi.yml"><b>API reference</b></a> ·
   <a href="CHANGELOG.md"><b>Changelog</b></a>
 </p>
 
@@ -47,7 +47,7 @@ pnpm add @clowk/1billion
 
 Node.js 22 or newer, or Bun. The package is ESM only.
 
-Make an API key in the [console](https://1billion.clowk.in), and verify the domain that you send from. Put the
+Make an API key in the [console](https://app.1billion.clowk.in), and verify the domain that you send from. Put the
 key in the environment:
 
 ```bash
@@ -243,7 +243,7 @@ await mail.unsuppress("jane@example.com")
 
 ```ts
 const mail = new OneBillion(process.env.ONEBILLION_API_KEY, {
-  url: "http://localhost:3100", // ONEBILLION_URL, else https://1billion.clowk.in
+  url: "http://localhost:3100", // ONEBILLION_URL, else https://api.1billion.clowk.in
   timeoutMs: 5_000,
   backoffMs: 1_000,
   fetch: myFetch,
@@ -252,7 +252,7 @@ const mail = new OneBillion(process.env.ONEBILLION_API_KEY, {
 
 | Option | Default | What |
 |---|---|---|
-| `url` | `https://1billion.clowk.in` | another console, for example a dev stack |
+| `url` | `https://api.1billion.clowk.in` | another console, for example a dev stack |
 | `timeoutMs` | `10000` | the timeout of each try |
 | `backoffMs` | `500` | the first wait between tries; it doubles each time |
 | `fetch` | the global `fetch` | your own `fetch`, for a proxy or for tests |
@@ -262,7 +262,7 @@ SDK.
 
 ## Start sending
 
-1. Make a free account on **[1billion.clowk.in](https://1billion.clowk.in)**: 100 mails a day for free, every day, and your first domain for free.
+1. Make a free account on **[app.1billion.clowk.in](https://app.1billion.clowk.in)**: 100 mails a day for free, every day, and your first domain for free.
 2. Add your domain. The console gives you the DNS records, and checks them for you.
 3. Make an API key, then `pnpm add @clowk/1billion`.
 
@@ -270,7 +270,7 @@ Your first mail goes out in a few minutes. A question about the SDK? [Open an is
 
 ## Docs
 
-- API reference: [openapi.yml](https://1billion.clowk.in/openapi.yml)
+- API reference: [openapi.yml](https://api.1billion.clowk.in/openapi.yml)
 - Changes: [CHANGELOG.md](CHANGELOG.md)
 - Other SDKs: [Ruby](https://github.com/clowk-in/1billion-ruby) (with ActionMailer) and
   [Go](https://github.com/clowk-in/1billion-go)

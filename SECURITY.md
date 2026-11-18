@@ -18,4 +18,4 @@ A problem in the 1billion service itself (the API, the console, delivery) goes t
 
 - **Keep the API key on the server.** Read it from an environment variable or a secret store. Never put it in a browser, a mobile app or a public repository. In Next.js, never give it the `NEXT_PUBLIC_` prefix.
 - **One key for each app.** A key can send from the domains of its app only. Revoke a key in the console when it leaks.
-- The client talks to `https://1billion.clowk.in` by default. The `url` option with `http://` is for a local dev stack only.
+- The client talks to `https://api.1billion.clowk.in` by default. The `url` option with `http://` is for a local dev stack only.

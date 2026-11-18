@@ -7,7 +7,7 @@ Thank you for your help. Bug reports, docs fixes and pull requests are welcome.
 - Search the [issues](https://github.com/clowk-in/1billion-js/issues) first.
 - For a large change, open an issue and describe the idea before you write code.
 - Security problems: do not open a public issue. See [SECURITY.md](SECURITY.md).
-- This SDK follows the [1billion API](https://1billion.clowk.in/openapi.yml). A new endpoint comes to the 3 SDKs
+- This SDK follows the [1billion API](https://api.1billion.clowk.in/openapi.yml). A new endpoint comes to the 3 SDKs
   ([JavaScript](https://github.com/clowk-in/1billion-js), [Ruby](https://github.com/clowk-in/1billion-ruby),
   [Go](https://github.com/clowk-in/1billion-go)) with the same names and the same rules.
 
@@ -25,7 +25,7 @@ The unit tests use a fake `fetch`: no network and no API key. The integration te
 `ONEBILLION_URL` is set:
 
 ```bash
-ONEBILLION_URL=https://1billion.clowk.in ONEBILLION_API_KEY=<a test key> ONEBILLION_FROM="Test <hi@your-domain.com>" pnpm test
+ONEBILLION_URL=https://api.1billion.clowk.in ONEBILLION_API_KEY=<a test key> ONEBILLION_FROM="Test <hi@your-domain.com>" pnpm test
 ```
 
 ## Rules
