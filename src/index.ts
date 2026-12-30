@@ -10,7 +10,7 @@
 
 import { createHmac, timingSafeEqual } from "node:crypto"
 
-export const VERSION = "0.4.0"
+export const VERSION = "0.5.0"
 
 export const DEFAULT_URL = "https://api.1billion.clowk.in"
 

@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-30
+
 ### Added
 
 - `react` in `mail.emails.send` and `mail.send`: a React component in place of `html`, as in Resend. The SDK renders it with `@react-email/render`, an optional peer dependency.
@@ -36,7 +38,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `OneBillionError` with `status`, `body`, `noCredits` (429) and `refused` (422).
 - Types for each request, answer and error.
 
-[Unreleased]: https://github.com/clowk-in/1billion-js/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/clowk-in/1billion-js/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/clowk-in/1billion-js/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/clowk-in/1billion-js/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/clowk-in/1billion-js/compare/v0.1.0...v0.3.0
 [0.1.0]: https://github.com/clowk-in/1billion-js/releases/tag/v0.1.0
