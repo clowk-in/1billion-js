@@ -41,11 +41,22 @@
     "lint": "eslint .",
     "test": "node --test test/*.test.ts"
   },
+  "peerDependencies": {
+    "@react-email/render": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@react-email/render": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
+    "@react-email/render": "^2.3.2",
     "@types/node": "^24.0.0",
     "eslint": "^9.39.0",
     "eslint-plugin-react": "^7.37.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.0"
   },

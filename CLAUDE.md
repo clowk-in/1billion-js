@@ -34,7 +34,8 @@ The integration test runs only with `ONEBILLION_URL`, `ONEBILLION_API_KEY` and `
 - **pnpm only** for `package.json` and the lockfile.
 - **The retry rule:** only a `503` and a network error are tried again, 3 tries in all, with the same
   `Idempotency-Key`. The client makes the key when the caller does not pass one.
-- **No runtime dependencies** and no browser build: an API key must never reach a browser.
+- **`react` is only in this SDK:** it renders to `html` before the request, so the API, Ruby and Go do not have it.
+- **No runtime dependencies** (`@react-email/render` is an optional peer, imported only when `react` is used) and no browser build: an API key must never reach a browser.
 - **Simple:** the minimum that solves the problem. No speculative options.
 - **Blank lines:** one before `return`, around `if`, `for`, `while`, `switch` and `try`, after a group of
   declarations, and between groups of lines that do different jobs. ESLint checks most of it.

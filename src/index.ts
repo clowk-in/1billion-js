@@ -22,6 +22,13 @@ export interface Attachment {
   contentType?: string
 }
 
+/** What JSX makes, for example `<Welcome name="Ana" />`. A shape of our own, so the types need no React. */
+export interface ReactElement {
+  type: unknown
+  props: unknown
+  key: string | null
+}
+
 export interface Mail {
   from?: string
   to?: string | string[]
@@ -31,6 +38,8 @@ export interface Mail {
   subject?: string
   text?: string
   html?: string
+  /** A React component, in place of `html`. The SDK renders it, and needs `@react-email/render` for that. */
+  react?: ReactElement
   attachments?: Attachment[]
   priority?: "normal" | "high"
   raw?: string
@@ -38,7 +47,7 @@ export interface Mail {
 }
 
 /** The params of `emails.send`: the same fields as `resend.emails.send`. */
-export type EmailParams = Pick<Mail, "from" | "to" | "cc" | "bcc" | "replyTo" | "subject" | "text" | "html" | "attachments" | "priority">
+export type EmailParams = Pick<Mail, "from" | "to" | "cc" | "bcc" | "replyTo" | "subject" | "text" | "html" | "react" | "attachments" | "priority">
 
 export interface EmailOptions {
   idempotencyKey?: string
@@ -113,7 +122,7 @@ export interface VerifyParams {
   tolerance?: number
 }
 
-const EMAIL_FIELDS = ["from", "to", "cc", "bcc", "replyTo", "subject", "text", "html", "attachments", "priority"]
+const EMAIL_FIELDS = ["from", "to", "cc", "bcc", "replyTo", "subject", "text", "html", "react", "attachments", "priority"]
 
 export interface Accepted {
   messages: { id: string; to: string; status: string }[]
@@ -229,6 +238,19 @@ export function verifySignature({ payload, headers, secret = process.env.ONEBILL
   return JSON.parse(body) as WebhookEvent
 }
 
+// The import is here and not at the top: only an app that uses `react` needs the package.
+async function renderReact(element: ReactElement): Promise<string> {
+  let renderer: typeof import("@react-email/render")
+
+  try {
+    renderer = await import("@react-email/render")
+  } catch (cause) {
+    throw new Error("1billion: to use react, install @react-email/render, react and react-dom", { cause })
+  }
+
+  return renderer.render(element as Parameters<typeof renderer.render>[0])
+}
+
 function emailError(error: unknown): EmailError {
   if (!(error instanceof OneBillionError)) return { name: "api_error", message: String(error), statusCode: null }
 
@@ -280,9 +302,12 @@ export class OneBillion {
   }
 
   /** POST /send. */
-  send(mail: Mail): Promise<Accepted> {
-    const { idempotencyKey, replyTo, text, html, attachments, ...rest } = mail
+  async send(mail: Mail): Promise<Accepted> {
+    const { idempotencyKey, replyTo, text, html: given, react, attachments, ...rest } = mail
 
+    if (given && react) throw new OneBillionError("1billion: pass html or react, not both", 422)
+
+    const html = react ? await renderReact(react) : given
     const body: Record<string, unknown> = { ...rest, reply_to: replyTo }
 
     if (text || html) body.body = { text, html }

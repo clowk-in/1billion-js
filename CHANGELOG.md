@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- `react` in `mail.emails.send` and `mail.send`: a React component in place of `html`, as in Resend. The SDK renders it with `@react-email/render`, an optional peer dependency.
+
 ### Changed
 
 - **The default URL is `https://api.1billion.clowk.in`**, the host of the API. The old `https://1billion.clowk.in` still answers for now, and becomes the website later.

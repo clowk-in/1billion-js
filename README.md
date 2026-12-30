@@ -30,6 +30,7 @@ sending infrastructure. Send a login code, a receipt or a reset link from Node.j
 read what happened to each recipient.
 
 - **No dependencies.** Only `fetch`, which Node.js and Bun have.
+- **React Email.** Pass a component in `react`, and the SDK makes the HTML.
 - **TypeScript first.** Types for each request, answer and error.
 - **Safe retries.** A `503` or a network error is tried again with the same `Idempotency-Key`, so a retry never
   sends a mail twice.
@@ -115,6 +116,29 @@ export async function POST(request: Request) {
 
 Keep `ONEBILLION_API_KEY` without the `NEXT_PUBLIC_` prefix, so it never goes to the browser.
 
+### React Email
+
+Write the mail as a React component, and pass it in `react` in place of `html`. It is the `react` field of Resend.
+
+```bash
+pnpm add @react-email/render react react-dom
+```
+
+```tsx
+import { Welcome } from "@/emails/welcome"
+
+await mail.emails.send({
+  from: "Acme <hi@acme.com>",
+  to: "jane@example.com",
+  subject: "Welcome",
+  react: <Welcome name="Jane" />,
+})
+```
+
+The SDK renders the component on your server and sends the HTML: the API gets only HTML. `mail.send` takes `react`
+too. The 3 packages are optional: without `react`, you do not need them. `html` and `react` together are a
+`validation_error`.
+
 ## Verify a webhook
 
 ```ts
@@ -185,6 +209,7 @@ await mail.send({
 | `to`, `cc`, `bcc` | one recipient or a list |
 | `replyTo` | the reply address |
 | `text`, `html` | the body: one of them or both |
+| `react` | a React component, in place of `html` ([React Email](#react-email)) |
 | `attachments` | files, with `content` in base64 |
 | `priority` | `"normal"` (the default) or `"high"`: mail that a person waits for goes first |
 | `raw` | a finished MIME message, in place of the fields above |
